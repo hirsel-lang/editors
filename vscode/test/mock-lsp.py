@@ -15,6 +15,8 @@ CAPABILITIES = {
     "definitionProvider": True,
     "documentFormattingProvider": True,
 }
+# The real server registers these watchers itself after initialized.
+WATCHERS = [{"globPattern": glob} for glob in ("**/*.hirsel", "**/hirsel.hcfg", "**/hirsel.lock")]
 
 
 def receive():
@@ -53,8 +55,17 @@ def serve():
         if method:
             record(method=method, uri=uri, root=params.get("rootUri"), changes=params.get("changes"))
         match method:
+            case None:
+                assert message.get("id") == "watch" and "error" not in message, message
+                continue
             case "initialize":
+                assert params["capabilities"]["workspace"]["didChangeWatchedFiles"]["dynamicRegistration"]
                 result = {"capabilities": CAPABILITIES}
+            case "initialized":
+                send(id="watch", method="client/registerCapability", params={"registrations": [{
+                    "id": "watch", "method": "workspace/didChangeWatchedFiles",
+                    "registerOptions": {"watchers": WATCHERS},
+                }]})
             case "textDocument/didOpen":
                 language = document["languageId"]
                 if urlparse(uri).path.endswith(".hcfg"):

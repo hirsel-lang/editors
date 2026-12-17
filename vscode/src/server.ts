@@ -37,8 +37,6 @@ type ServerState = "starting" | "ready" | "error";
 export class Server {
   private readonly output = vscode.window.createOutputChannel("Hirsel");
   private readonly status = vscode.window.createStatusBarItem("hirsel.server", vscode.StatusBarAlignment.Left);
-  private readonly watchers = ["**/hirsel.lock", "**/*.hcfg", "**/app.hirsel"]
-    .map((glob) => vscode.workspace.createFileSystemWatcher(glob));
   private client?: LanguageClient;
   private pending = Promise.resolve();
   private closed = false;
@@ -48,7 +46,7 @@ export class Server {
   constructor(context: vscode.ExtensionContext) {
     this.status.name = "Hirsel Language Server";
     this.status.command = outputCommand;
-    context.subscriptions.push(this.output, this.status, ...this.watchers,
+    context.subscriptions.push(this.output, this.status,
       vscode.commands.registerCommand(outputCommand, () => this.output.show()),
       vscode.commands.registerCommand(restartCommand, () => this.restart()),
       vscode.workspace.onDidChangeConfiguration((event) => {
@@ -91,7 +89,7 @@ export class Server {
       const client = new LanguageClient("hirsel", "Hirsel", {
         command: this.executable,
         args: ["lsp"],
-      }, { documentSelector, outputChannel: this.output, synchronize: { fileEvents: this.watchers } });
+      }, { documentSelector, outputChannel: this.output });
       this.client = client;
       let started = false;
       client.onDidChangeState(({ newState }) => {

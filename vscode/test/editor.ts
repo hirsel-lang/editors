@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, unlink, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { setTimeout } from "node:timers/promises";
 import * as vscode from "vscode";
 import { waitFor } from "./wait";
 
@@ -15,7 +16,7 @@ async function wire() {
       argv?: string[];
       executable?: string;
       method?: string;
-      changes?: { uri: string }[];
+      changes?: { uri: string; type: number }[];
     });
 }
 
@@ -68,14 +69,20 @@ export async function run() {
   }
   assert.equal(methods.filter((method) => method === "textDocument/formatting").length, 2);
 
-  const watched = ["hirsel.hcfg", "hirsel.lock", "app.hcfg", "app.hirsel"].map((file) =>
+  const watched = ["hirsel.hcfg", "hirsel.lock", "app.hirsel"].map((file) =>
     vscode.Uri.joinPath(workspace.uri, file));
+  const fileEvents = async () => (await wire()).filter(({ method }) => method === "workspace/didChangeWatchedFiles")
+    .flatMap(({ changes }) => changes ?? []);
   for (const file of watched) await writeFile(file.fsPath, "# watched\n");
   await waitFor(async () => {
-    const changes = (await wire()).filter(({ method }) => method === "workspace/didChangeWatchedFiles")
-      .flatMap(({ changes }) => changes ?? []);
+    const changes = await fileEvents();
     return watched.every((file) => changes.some(({ uri }) => uri === file.toString()));
   }, "notifications for all watched files");
+  await setTimeout(1000);
+  // One write is one event: a second watcher on the same glob would repeat it.
+  const events = (await fileEvents()).filter(({ uri }) => watched.some((file) => uri === file.toString()))
+    .map(({ uri, type }) => `${type} ${uri}`);
+  assert.deepEqual(events, [...new Set(events)]);
 
   const reopened = async (count: number) =>
     (await wire()).filter(({ method }) => method === "textDocument/didOpen").length === count;
