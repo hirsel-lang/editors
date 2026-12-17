@@ -1,0 +1,21 @@
+id = "hirsel"
+name = "Hirsel"
+description = "Syntax highlighting and language server support for Hirsel"
+version = "0.1.0"
+schema_version = 1
+authors = ["Samuel Galanakis"]
+repository = "https://github.com/hirsel-lang/editors"
+
+[language_servers.hirsel]
+name = "Hirsel"
+languages = ["Hirsel", "Hirsel Config"]
+
+[grammars.hirsel]
+repository = "https://github.com/hirsel-lang/hirsel"
+rev = "f0080d042b85818bba5e7c8784c58b5b275d8796"
+path = "editors/tree-sitter-hirsel"
+
+[grammars.hirsel_data]
+repository = "https://github.com/hirsel-lang/hirsel"
+rev = "f0080d042b85818bba5e7c8784c58b5b275d8796"
+path = "editors/tree-sitter-hirsel/data"

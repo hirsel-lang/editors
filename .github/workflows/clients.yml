@@ -1,0 +1,46 @@
+name: Hirsel editors
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clients:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Check Neovim and Zed queries against the grammar
+        run: python3 grammar.py
+      - name: Test Neovim editor integration
+        env:
+          NVIM_VERSION: v0.11.6
+          NVIM_SHA256: 2fc90b962327f73a78afbfb8203fd19db8db9cdf4ee5e2bef84704339add89cc
+        run: |
+          nvim_archive="$RUNNER_TEMP/nvim-linux-x86_64.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$nvim_archive" \
+            "https://github.com/neovim/neovim/releases/download/$NVIM_VERSION/nvim-linux-x86_64.tar.gz"
+          echo "$NVIM_SHA256  $nvim_archive" | sha256sum --check
+          tar -xzf "$nvim_archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/nvim-linux-x86_64/bin:$PATH"
+          nvim/scripts/test-editor.sh
+      - name: Install the pinned Tree-sitter WASM compiler image
+        env:
+          EMSDK_IMAGE: emscripten/emsdk@sha256:47d573d5a86379a06f850de200d69407e6baa2d2f9c19d9e156a67db57f80f2f
+        run: |
+          docker pull "$EMSDK_IMAGE"
+          docker tag "$EMSDK_IMAGE" emscripten/emsdk:4.0.4
+      - name: Build and test VS Code
+        working-directory: vscode
+        run: |
+          npm ci
+          npm test
+          xvfb-run -a npm run test:editor
