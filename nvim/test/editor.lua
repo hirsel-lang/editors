@@ -38,7 +38,7 @@ end), "Hirsel client did not attach")
 assert(vim.deep_equal(client.config.cmd, { "hirsel", "lsp" }))
 assert(client.config.root_dir == workspace, client.config.root_dir)
 
-vim.cmd.edit(workspace .. "/hirsel.hcfg")
+vim.cmd.edit(workspace .. "/hirsel.hdata")
 assert(vim.bo.filetype == "hirsel_data")
 local config = vim.api.nvim_get_current_buf()
 vim.treesitter.start(config, "hirsel_data")

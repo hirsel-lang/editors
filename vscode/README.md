@@ -14,9 +14,9 @@ The Hirsel status bar item shows the compiler version and server state. Click it
 to open the Hirsel output channel. Use **Hirsel: Restart Language Server** to
 restart manually. If package analysis reports a missing or stale lockfile, run
 `hirsel lock` in the package workspace. The editor refreshes diagnostics when the
-lockfile, `app.hirsel`, or `hirsel.hcfg` changes. The extension checks
+lockfile, `app.hirsel`, or `hirsel.hdata` changes. The extension checks
 `app.hirsel` as a pure composition unit without launching programs, and opens
-`.hcfg` files as Hirsel Config with schema diagnostics, hover, completion, and
+`.hdata` files as Hirsel Config with schema diagnostics, hover, completion, and
 formatting.
 
 ## Build from source

@@ -1,6 +1,6 @@
 name = "Hirsel Config"
 grammar = "hirsel_data"
-path_suffixes = ["hcfg"]
+path_suffixes = ["hdata"]
 line_comments = ["// "]
 tab_size = 4
 brackets = [

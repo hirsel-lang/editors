@@ -42,7 +42,7 @@
           "Hirsel Config"
         ],
         "extensions": [
-          ".hcfg"
+          ".hdata"
         ],
         "configuration": "./language-configuration.json"
       }

@@ -38,7 +38,7 @@ export async function run() {
   const location = "targetUri" in target ? target.targetUri : target.uri;
   assert.equal(location.toString(), uri.toString());
 
-  const configUri = vscode.Uri.joinPath(workspace.uri, "config.hcfg");
+  const configUri = vscode.Uri.joinPath(workspace.uri, "config.hdata");
   const config = await vscode.workspace.openTextDocument(configUri);
   await vscode.window.showTextDocument(config);
   assert.equal(config.languageId, "hirsel-data");
@@ -51,7 +51,7 @@ export async function run() {
       "vscode.executeHoverProvider", configUri, configPosition);
     return hovers.some(({ contents }) => contents.some((part) =>
       (typeof part === "string" ? part : part.value).includes("Optional")));
-  }, "schema hover for the .hcfg buffer");
+  }, "schema hover for the .hdata buffer");
 
   console.log("VS Code loaded the isolated bundle and used real Hirsel highlighting, hover, definition and diagnostics");
 }

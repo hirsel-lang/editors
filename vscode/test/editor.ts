@@ -69,7 +69,7 @@ export async function run() {
   }
   assert.equal(methods.filter((method) => method === "textDocument/formatting").length, 2);
 
-  const watched = ["hirsel.hcfg", "hirsel.lock", "app.hirsel"].map((file) =>
+  const watched = ["hirsel.hdata", "hirsel.lock", "app.hirsel"].map((file) =>
     vscode.Uri.joinPath(workspace.uri, file));
   const fileEvents = async () => (await wire()).filter(({ method }) => method === "workspace/didChangeWatchedFiles")
     .flatMap(({ changes }) => changes ?? []);

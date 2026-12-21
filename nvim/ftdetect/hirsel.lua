@@ -1,1 +1,1 @@
-vim.filetype.add({ extension = { hirsel = "hirsel", hcfg = "hirsel_data" } })
+vim.filetype.add({ extension = { hirsel = "hirsel", hdata = "hirsel_data" } })

@@ -16,7 +16,7 @@ CAPABILITIES = {
     "documentFormattingProvider": True,
 }
 # The real server registers these watchers itself after initialized.
-WATCHERS = [{"globPattern": glob} for glob in ("**/*.hirsel", "**/hirsel.hcfg", "**/hirsel.lock")]
+WATCHERS = [{"globPattern": glob} for glob in ("**/*.hirsel", "**/hirsel.hdata", "**/hirsel.lock")]
 
 
 def receive():
@@ -68,7 +68,7 @@ def serve():
                 }]})
             case "textDocument/didOpen":
                 language = document["languageId"]
-                if urlparse(uri).path.endswith(".hcfg"):
+                if urlparse(uri).path.endswith(".hdata"):
                     assert language in ("hirsel-data", "hirsel_data"), language
                 else:
                     assert language == "hirsel", language

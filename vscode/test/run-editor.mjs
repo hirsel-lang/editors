@@ -38,10 +38,10 @@ try {
   await writeFile(join(user, "User/settings.json"), JSON.stringify(settings));
   if (real) {
     await writeFile(join(workspace, "main.hirsel"), "fn answer() -> u64 { let count = 42u64; count }\n");
-    await writeFile(join(workspace, "config.hcfg"), 'user_v1.Config(routes: [], cache: None)\n');
+    await writeFile(join(workspace, "config.hdata"), 'user_v1.Config(routes: [], cache: None)\n');
     await symlink(resolve(driver), executable);
   } else {
-    await writeFile(join(workspace, "hirsel.hcfg"), "");
+    await writeFile(join(workspace, "hirsel.hdata"), "");
     await writeFile(join(workspace, "main.hirsel"), "fn  main() -> u8 { 0 }\n");
     await writeFile(join(workspace, "target.hirsel"), "fn target() -> u8 { 0 }\n");
     for (const dir of [join(scratch, "configured"), bin, ...[".local", ".cargo", ".hirsel"]

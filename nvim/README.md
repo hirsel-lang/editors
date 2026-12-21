@@ -23,7 +23,7 @@ vim.lsp.enable("hirsel")
 ```
 
 Neovim starts the Hirsel server for `.hirsel` (including `app.hirsel`
-composition files) and `.hcfg` buffers. It uses `hirsel.hcfg` (or `app.hirsel`)
+composition files) and `.hdata` buffers. It uses `hirsel.hdata` (or `app.hirsel`)
 as the project root marker and accepts the server's file watchers.
 See [Updating Tree-sitter](../README.md#updating-tree-sitter) for the shared grammar and queries.
 

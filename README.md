@@ -18,7 +18,7 @@ section of an `editor-vVERSION` release. In either editor, run **Extensions:
 Install from VSIX...** from the command palette and select the file.
 [GitHub Releases](https://github.com/hirsel-lang/hirsel/releases)
 
-Open a `.hirsel` (including `app.hirsel`) or `.hcfg` file. `hirsel lsp` checks
+Open a `.hirsel` (including `app.hirsel`) or `.hdata` file. `hirsel lsp` checks
 `app.hirsel` as a pure composition unit without running project setup or
 launching processes. Use `hirsel inspect app.hirsel --json` for the same checked
 plan on the command line. The Hirsel status bar item shows the language
@@ -49,7 +49,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.lsp.enable("hirsel")
 ```
 
-Open a `.hirsel` or `.hcfg` file under the project's `hirsel.hcfg`.
+Open a `.hirsel` or `.hdata` file under the project's `hirsel.hdata`.
 The adapter also documents format on save.
 [Neovim adapter](./nvim)
 
@@ -58,7 +58,7 @@ The adapter also documents format on save.
 Install Rust with rustup and make `hirsel` available on Zed's PATH. In Zed, run
 **zed: install dev extension** from the command palette and select the `zed` directory
 in a clone of [hirsel-lang/editors](https://github.com/hirsel-lang/editors). Zed builds the extension and fetches the pinned
-Tree-sitter parsers. Open a `.hirsel` or `.hcfg` file to start the server.
+Tree-sitter parsers. Open a `.hirsel` or `.hdata` file to start the server.
 [Zed adapter](./zed)
 
 ## Updating Tree-sitter

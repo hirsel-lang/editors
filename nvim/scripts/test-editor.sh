@@ -9,7 +9,7 @@ trap 'exit 1' HUP INT TERM
 "$package/scripts/install-parser.sh" "$scratch/runtime"
 ln -s "$package/../vscode/test/mock-lsp.py" "$scratch/hirsel"
 mkdir "$scratch/workspace"
-printf '%s\n' 'pkg_v1.Workspace(members: [])' > "$scratch/workspace/hirsel.hcfg"
+printf '%s\n' 'pkg_v1.Workspace(members: [])' > "$scratch/workspace/hirsel.hdata"
 printf '%s\n' 'fn  main() -> u8 { 0 }' > "$scratch/workspace/main.hirsel"
 printf '%s\n' 'fn target() -> u8 { 0 }' > "$scratch/workspace/target.hirsel"
 

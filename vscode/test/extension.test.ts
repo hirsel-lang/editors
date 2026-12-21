@@ -109,7 +109,7 @@ test("custom semantic tokens have TextMate fallbacks", async () => {
 test("the configuration grammar highlights keys and constructors", async () => {
   const manifest = JSON.parse(await readFile(join(__dirname, "../../package.json"), "utf8"));
   assert.ok(manifest.contributes.languages.some(({ id, extensions }: { id: string; extensions: string[] }) =>
-    id === "hirsel-data" && extensions.includes(".hcfg")));
+    id === "hirsel-data" && extensions.includes(".hdata")));
   assert.deepEqual(await readFile(join(grammar, "data-highlights.scm")),
     await readFile(join(__dirname, "../../../nvim/queries/hirsel_data/highlights.scm")));
   const { parser, query } = await createHighlighter(grammar, true);
