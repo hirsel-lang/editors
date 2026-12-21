@@ -1,6 +1,7 @@
 {
   "name": "hirsel",
   "displayName": "Hirsel",
+  "icon": "icon.png",
   "description": "Syntax highlighting and language server support for Hirsel",
   "version": "0.1.0",
   "publisher": "hirsel",
