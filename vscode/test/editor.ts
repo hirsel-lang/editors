@@ -97,7 +97,7 @@ export async function run() {
   await waitFor(() => reopened(3), "PATH discovery after executable change");
   const candidates = [
     process.env.HIRSEL_MOCK_PATH!,
-    ...[".local", ".cargo", ".hirsel"].map((prefix) => join(homedir(), prefix, "bin", "hirsel")),
+    ...[".local", ".hirsel"].map((prefix) => join(homedir(), prefix, "bin", "hirsel")),
   ];
   for (const [index, path] of candidates.entries()) {
     if (index > 0) {

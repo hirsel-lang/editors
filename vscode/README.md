@@ -1,6 +1,6 @@
 # Hirsel for VS Code
 
-The extension searches PATH, `~/.local/bin`, `~/.cargo/bin`, then the managed
+The extension searches PATH, `~/.local/bin`, then the managed
 `~/.hirsel/bin` on Linux and macOS. Set `hirsel.executable` in your user settings
 to use a specific binary. Changing the setting restarts `hirsel lsp`.
 

@@ -44,7 +44,7 @@ try {
     await writeFile(join(workspace, "hirsel.hdata"), "");
     await writeFile(join(workspace, "main.hirsel"), "fn  main() -> u8 { 0 }\n");
     await writeFile(join(workspace, "target.hirsel"), "fn target() -> u8 { 0 }\n");
-    for (const dir of [join(scratch, "configured"), bin, ...[".local", ".cargo", ".hirsel"]
+    for (const dir of [join(scratch, "configured"), bin, ...[".local", ".hirsel"]
       .map((prefix) => join(home, prefix, "bin"))]) {
       await mkdir(dir, { recursive: true });
       await symlink(join(adapter, "test/mock-lsp.py"), join(dir, "hirsel"));

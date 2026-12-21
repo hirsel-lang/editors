@@ -23,7 +23,7 @@ Open a `.hirsel` (including `app.hirsel`) or `.hdata` file. `hirsel lsp` checks
 launching processes. Use `hirsel inspect app.hirsel --json` for the same checked
 plan on the command line. The Hirsel status bar item shows the language
 server state. Click it to open the Hirsel output channel. The extension searches
-PATH, `~/.local/bin`, `~/.cargo/bin`, then `~/.hirsel/bin` on Linux and macOS. To select a specific executable, set
+PATH, `~/.local/bin`, then `~/.hirsel/bin` on Linux and macOS. To select a specific executable, set
 `hirsel.executable` to its absolute path in your user settings.
 
 ## Neovim
