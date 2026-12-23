@@ -88,7 +88,15 @@ export class Server {
       const client = new LanguageClient("hirsel", "Hirsel", {
         command: this.executable,
         args: ["lsp"],
-      }, { documentSelector, outputChannel: this.output });
+      }, {
+        documentSelector,
+        outputChannel: this.output,
+        middleware: {
+          provideDocumentSemanticTokens(document, token, next) {
+            return document.languageId === dataLanguageId ? undefined : next(document, token);
+          },
+        },
+      });
       this.client = client;
       let started = false;
       client.onDidChangeState(({ newState }) => {
